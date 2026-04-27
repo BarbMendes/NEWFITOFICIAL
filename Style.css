@@ -1,0 +1,777 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600&display=swap');
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --azul: #2b35a9;
+    --azul-escuro: #000968;
+    --fundo: #0a0a0a;
+    --fundo2: #111;
+    --fundo3: #181818;
+    --borda: #222;
+    --texto: #ffffff;
+    --texto-fraco: #777;
+    --amarelo: #edff2b
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #e6dcdc;
+    font-family: 'Barlow', sans-serif;
+}
+
+/* ===== HEADER ===== */
+#header {
+    background-color: #111;
+    padding: 0 40px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #000000;
+}
+
+/* ===== LOGO ===== */
+#logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#logo img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 3px;
+}
+
+/* ===== MENU ===== */
+#menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 12px;
+    gap: 4px;
+}
+
+#menu a {
+    position: relative;
+    z-index: 1;
+    text-decoration: none;
+    padding: 12px 32px;
+    color: #edff2b;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 8px;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+}
+
+#menu a:hover,
+#menu a.ativo {
+    color: #ffffff;
+}
+
+/* Esconde o botão no PC */
+#menu-mobile {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 101;
+}
+
+#menu-mobile .bar {
+    width: 30px;
+    height: 3px;
+    background-color: #edff2b; 
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* ===== AJUSTES PARA CELULAR (Mobile) ===== */
+@media (max-width: 768px) {
+#menu-mobile {
+    display: flex; 
+    }
+
+#menu {
+     display: none; /* Esconde o menu horizontal */
+    flex-direction: column;
+    position: absolute;
+    top: 100px; /* Altura do seu header */
+    left: 0;
+    width: 100%;
+    background: rgba(17, 17, 17, 0.95);
+    padding: 20px;
+    gap: 10px;
+    border-bottom: 1px solid var(--azul-escuro);
+    }
+
+
+#menu.open {
+    display: flex;
+    }
+
+#marker {
+    display: none; 
+    }
+}
+/* ===== MARKER ===== */
+#marker {
+    position: absolute;
+    height: calc(100% - 12px);
+    background: #000968;
+    border-radius: 8px;
+    transition: left 0.3s ease, width 0.3s ease;
+    z-index: 0;
+    top: 6px;
+    pointer-events: none;
+    box-shadow: 0 0 15px rgba(54, 47, 189, 0.5);
+}
+
+/* ===== HOME ===== */
+#home {
+    min-height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse at center top, #0d0a1a 0%, var(--fundo) 60%);
+}
+
+.hero-tag {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #eff632;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 12vw, 120px);
+    line-height: 0.95;
+    letter-spacing: 4px;
+    color: #fff;
+    margin-bottom: 24px;
+}
+
+.hero-title span {
+    color: #000968;
+}
+
+.hero-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: #777;
+    max-width: 440px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #190ccd;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 40px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.hero-btn:hover {
+    background: #2b35a9;
+    transform: scale(1.04);
+}
+
+/* ===== SEÇÃO ACADEMIA ===== */
+#academia {
+    padding: 80px 40px;
+    background: var(--fundo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===== SEÇÃO CONTATO ===== */
+#contato {
+    padding: 80px 40px;
+    background: var(--fundo2);
+    min-height: 300px;
+}
+
+/* ===== CABEÇALHO DAS SEÇÕES ===== */
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.section-tag {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--azul);
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    letter-spacing: 4px;
+    color: var(--texto);
+}
+
+.section-title span {
+    color: var(--azul-escuro);
+}
+
+/* ===== FOTOS ===== */
+.fotos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 12px;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto 70px auto;
+}
+
+.foto-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+}
+
+/* ===== BLOCO GENÉRICO ===== */
+.academia-bloco {
+    max-width: 1000px;
+    margin: 0 auto 60px auto;
+    width: 100%;
+}
+
+.bloco-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.bloco-icon {
+    font-size: 24px;
+    background: var(--fundo3);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--borda);
+    flex-shrink: 0;
+}
+
+.bloco-titulo h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--texto);
+}
+
+/* ===== CARDS DE HORÁRIO ===== */
+.horarios-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+}
+
+.horario-card {
+    background: var(--fundo3);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.horario-card:hover {
+    transform: translateY(-4px);
+    border-color: #444;
+}
+
+.horario-card.destaque {
+    border-color: var(--azul-escuro);
+    background: linear-gradient(135deg, #14103d72, var(--fundo3));
+    box-shadow: 0 0 30px rgba(29, 111, 232, 0.12);
+}
+
+.horario-card.fechado {
+    opacity: 0.6;
+    align-items: center;
+    text-align: center;
+}
+
+.horario-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--azul-escuro);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+.horario-dia {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: var(--texto);
+    line-height: 1.1;
+}
+
+.horario-divisor {
+    height: 1px;
+    background: var(--borda);
+    width: 100%;
+}
+
+.horario-turno {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.turno-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--texto-fraco);
+}
+
+.turno-hora {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: var(--texto);
+}
+
+.horario-separador {
+    height: 1px;
+    background: var(--borda);
+}
+
+.horario-total {
+    font-size: 12px;
+    color: var(--amarelo);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.horario-fechado-icon {
+    font-size: 32px;
+}
+
+.horario-fechado-texto {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--texto-fraco);
+}
+
+/* ===== PLANOS ===== */
+.planos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.plano-card {
+    background: var(--fundo3);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.plano-card:hover {
+    transform: translateY(-4px);
+    border-color: #444;
+}
+
+.plano-card.destaque {
+    border-color: var(--azul-escuro);
+    background: linear-gradient(135deg, #19133fc9, var(--fundo3));
+    box-shadow: 0 0 30px rgba(206, 237, 2, 0.261);
+}
+
+.plano-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--azul-escuro);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+.plano-nome {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--texto-fraco);
+    text-transform: uppercase;
+}
+
+.plano-preco {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.cifrao {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--amarelo);
+    margin-bottom: 6px;
+}
+
+.valor {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    line-height: 1;
+    color: var(--texto);
+}
+
+.periodo {
+    font-size: 14px;
+    color: var(--texto-fraco);
+    margin-bottom: 8px;
+}
+
+.plano-itens {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.plano-itens li {
+    font-size: 14px;
+    color: #aaa;
+}
+
+.plano-itens li:first-child { color: #ccc; }
+
+.plano-btn {
+    display: block;
+    text-align: center;
+    background: var(--azul-escuro);
+    color: #fff;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.plano-btn:hover {
+    background: var(--azul);
+    transform: scale(1.02);
+}
+
+/* ===== CONTATO ===== */
+.contato-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.contato-infos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contato-card {
+    background: var(--fundo3);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: border-color 0.3s;
+}
+
+.contato-card:hover {
+    border-color: var(--azul-escuro);
+}
+
+.contato-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.contato-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.contato-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amarelo);
+}
+
+.contato-valor {
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+.contato-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.btn-instagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+
+.btn-instagram {
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: #fff;
+}
+
+.btn-instagram:hover {
+    opacity: 0.88;
+    transform: scale(1.02);
+}
+
+.contato-mapa {
+    width: 100%;
+    height: 380px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    background-color: #222;
+}
+
+@media (max-width: 768px) {
+    .contato-mapa {
+        height: 250px;
+    }
+}
+
+.rodape {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--borda);
+    color: #444;
+    font-size: 13px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== CARROSSEL DE FOTOS ===== */
+.carousel-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto 70px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+    width: 100%;
+}
+
+.carousel-item {
+    min-width: 100%;
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 600px; 
+    object-fit: cover;
+    object-position: center; 
+    display: block;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 9, 104, 0.7);
+    color: white;
+    border: none;
+    padding: 15px;
+    cursor: pointer;
+    font-size: 20px;
+    border-radius: 50%;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: var(--azul);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+/* Adicione este ajuste dentro do seu @media (max-width: 768px) já existente */
+@media (max-width: 768px) {
+    /* ... seus outros códigos mobile ... */
+    .carousel-item img {
+        height: 300px;
+    }
+}
+
+/* ===== RESPONSIVO MOBILE ===== */
+@media (max-width: 768px) {
+    #header {
+        padding: 0 16px;
+        height: 70px;
+    }
+
+    #logo img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .logo-text {
+        font-size: 26px;
+    }
+
+    #menu {
+        padding: 6px;
+    }
+    #menu a {
+        padding: 8px 12px;
+        font-size: 12px;
+        letter-spacing: 0;
+    }
+
+    #home {
+        padding: 40px 16px;
+    }
+
+    #academia {
+        padding: 50px 16px;
+    }
+
+    #contato {
+        padding: 50px 16px;
+    }
+
+    .fotos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .foto-item img {
+        height: 200px;
+    }
+
+    .planos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contato-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contato-mapa {
+        height: 250px;
+    }
+
+    .section-title {
+        font-size: clamp(32px, 8vw, 52px);
+    }
+}

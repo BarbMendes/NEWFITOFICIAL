@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewFit</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header id="header">
+    <div id="logo">
+        <img src="logo2.png" alt="Logo">
+            <span class="logo-text"><span style="color: #FFD700;">New</span><span style="color: #ffffff;">Fit</span></span>
+        </div>
+
+        <div id="menu-mobile" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <nav id="menu">
+        <div id="marker"></div>
+        <a href="#home" onmouseenter="moveMarker(this)">Home</a>
+        <a href="#academia" onmouseenter="moveMarker(this)">Academia</a>
+        <a href="#contato" onmouseenter="moveMarker(this)">Contato</a>
+    </nav>
+</header>
+
+    <!-- ===== SEÇÃO HOME ===== -->
+    <section id="home">
+        <p class="hero-tag">Treine. Evolua. Conquiste.</p>
+        <h1 class="hero-title">SUPERE<br>SEUS <span>LIMITES</span></h1>
+        <p class="hero-sub">Aqui na New Fit você encontra muito mais que uma academia. 
+                            São  3 andares organizados por grupo muscular, equipamentos de última geração, um ambiente motivador e profissionais qualificados prontos pra te orientar em cada passo do seu treino. Contamos também com: espaço kids, conforto e estrutura pensada pra você evoluir de verdade.
+                            Vem viver essa experiência com a gente! Te esperamos 💪🏻</p>
+        <a href="#academia" class="hero-btn">Conheça a Academia</a>
+    </section>
+
+    <!-- ===== SEÇÃO ACADEMIA ===== -->
+    <section id="academia">
+        <div class="section-header">
+            <p class="section-tag">Conheça a NewFit</p>
+            <h2 class="section-title">NOSSA <span>ACADEMIA</span></h2>
+        </div>
+        <!-- FOTOS -->
+    <div class="carousel-container">
+        <div class="carousel-track">
+            <div class="carousel-item">
+                <img src="foto8.jpeg" alt="Área de Musculação">
+            </div>
+            <div class="carousel-item">
+                <img src="logo11.jpeg" alt="Área de Musculação">
+            </div>
+            <div class="carousel-item">
+                <img src="foto3.jpeg" alt="Área de Musculação">
+            </div>
+            
+            <div class="carousel-item">
+                <img src="foto4.jpeg" alt="Equipamentos Cardio">
+            </div>
+            <div class="carousel-item">
+                <img src="foto5.jpeg" alt="Espaço Crossfit">
+            </div>
+        </div>
+
+        <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+</section>
+
+        <!-- HORÁRIOS -->
+        <div class="academia-bloco">
+            <div class="bloco-titulo">
+                <div class="bloco-icon">🕐</div>
+                <h3>Horários de Funcionamento</h3>
+            </div>
+            <div class="horarios-cards">
+
+                <!-- SEGUNDA A SEXTA -->
+                <div class="horario-card destaque">
+                    <div class="horario-badge">Dias úteis</div>
+                    <div class="horario-dia">Segunda<br>a Sexta</div>
+                    <div class="horario-divisor"></div>
+                    <div class="horario-turno">
+                        <span class="turno-label">🌅 Manhã / Tarde / Noite</span>
+                        <span class="turno-hora">05:30 — 23:30</span>
+                    </div>
+                    <div class="horario-total">18 horas de funcionamento</div>
+                </div>
+
+                <!-- SÁBADO -->
+                <div class="horario-card">
+                    <div class="horario-dia">Sábado</div>
+                    <div class="horario-divisor"></div>
+                    <div class="horario-turno">
+                        <span class="turno-label">🌅 Manhã</span>
+                        <span class="turno-hora">08:00 — 12:00</span>
+                    </div>
+                    <div class="horario-separador"></div>
+                    <div class="horario-turno">
+                        <span class="turno-label">☀️ Tarde</span>
+                        <span class="turno-hora">15:00 — 18:00</span>
+                    </div>
+                </div>
+
+                <!-- DOMINGO -->
+                <div class="horario-card fechado">
+                    <div class="horario-dia">Domingo</div>
+                    <div class="horario-divisor"></div>
+                    <div class="horario-fechado-icon">🔒</div>
+                    <div class="horario-fechado-texto">Fechado</div>
+                    <div class="horario-total">Aproveite para descansar!</div>
+                </div>
+
+            </div>
+        </div>
+        <!-- PLANOS -->
+        <div class="academia-bloco">
+            <div class="bloco-titulo">
+                <div class="bloco-icon">💪</div>
+                <h3>Nossos Planos</h3>
+            </div>
+            <div class="planos-grid">
+
+                <div class="plano-card destaque">
+                    <div class="plano-badge">Mais Popular</div>
+                    <div class="plano-nome">Mensal</div>
+                    <div class="plano-preco">
+                        <span class="cifrao">R$</span>
+                        <span class="valor">120</span>
+                        <span class="periodo">/mês</span>
+                    </div>
+                    <a href="#contato" class="plano-btn">Assinar</a>
+                </div>
+
+                <div class="plano-card">
+                    <div class="plano-nome">Diária</div>
+                    <div class="plano-preco">
+                        <span class="cifrao">R$</span>
+                        <span class="valor">20</span>
+                        <span class="periodo">/mês</span>
+                    </div>
+                    <a href="#contato" class="plano-btn">Assinar</a>
+                </div>
+
+                <div class="plano-card">
+                    <div class="plano-nome">Musculação + Dança</div>
+                    <div class="plano-preco">
+                        <span class="cifrao">R$</span>
+                        <span class="valor">130</span>
+                        <span class="periodo">/mês</span>
+                    </div>
+                    <a href="#contato" class="plano-btn">Assinar</a>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===== SEÇÃO CONTATO ===== -->
+    <section id="contato">
+        <div class="section-header">
+            <p class="section-tag">Fale Conosco</p>
+            <h2 class="section-title">ENTRE EM <span>CONTATO</span></h2>
+        </div>
+
+        <div class="contato-grid">
+
+            <!-- CARDS DE INFORMAÇÃO -->
+            <div class="contato-infos">
+
+                <div class="contato-card">
+                    <div class="contato-icon">📍</div>
+                    <div class="contato-texto">
+                        <span class="contato-label">Endereço</span>
+                        <span class="contato-valor">Av. 09, nº 212 — Vila Nova</span>
+                        <span class="contato-valor">Campo Grande, MS — CEP 79104-260</span>
+                    </div>
+                </div>
+
+                <div class="contato-card">
+                    <div class="contato-icon">📸</div>
+                    <div class="contato-texto">
+                        <span class="contato-label">Instagram</span>
+                        <span class="contato-valor">@newfit.cg</span>
+                    </div>
+                </div>
+
+                <!-- BOTÕES -->
+                            <div class="contato-btns">
+                                <a href="https://instagram.com/newfit.cg" target="_blank" class="btn-instagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                        </svg>
+                        Ver Instagram
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- MAPA -->
+            <div class="contato-mapa">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3738.132155197982!2d-54.68981422559202!3d-20.459764555022048!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9486e7007ebcc537%3A0x920fc1c28ecf7cac!2sNewFit%20Academia!5e0!3m2!1sen!2sbr!4v1777317031736!5m2!1sen!2sbr"
+                    width="100%"
+                    height="100%"
+                    style="border:0; border-radius:12px;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+        </div>
+
+        <!-- RODAPÉ -->
+        <div class="rodape">
+            <p>© 2026 NewFit. Todos os direitos reservados a Barbara Mendes.</p>
+        </div>
+
+    </section>
+
+    <script src="scripts.js"></script>
+</body>
+</html>
